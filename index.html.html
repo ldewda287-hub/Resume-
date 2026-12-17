@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--green:#173f2d;--green2:#28553b;--yellow:#ffbd32;--blue:#586bb2;--ink:#20252b;--muted:#68716c;--paper:#fffefa;--cream:#f3f0df;--line:#e8e7df;--shadow:0 15px 38px #173f2d13}
@@ -59,6 +60,64 @@ header.scrolled{box-shadow:0 7px 25px #152d2010}
 .subhead{font:700 18px Manrope;margin-bottom:16px;color:#303b34}
 
 .icon-grid{display:grid;grid-template-columns:repeat(3,48px);gap:12px }
+
+
+
+
+/* UNIQUE SOCIAL MEDIA ICONS */
+
+.ldw-social-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ldw-social-item {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e5e5e5;
+  border-radius: 50%;
+
+  background: #ffffff;
+  color: #174b38;
+
+  font-size: 17px;
+  text-decoration: none;
+
+  transition: all 0.35s ease;
+}
+
+.ldw-social-item:hover {
+  background: #174b38;
+  color: #ffffff;
+  border-color: #174b38;
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(23,75,56,0.18);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .ldw-social-links {
+    gap: 9px;
+  }
+
+  .ldw-social-item {
+    width: 38px;
+    height: 38px;
+    font-size: 15px;
+  }
+}
+
+
+
+
+
 
 #skills .app-icon {
   display: flex;
@@ -1049,7 +1108,32 @@ body.lkx-lightbox-open {
 <section class="hero" id="home"><div class="wrap hero-grid">
 <div class="reveal"><div class="hello">Hello,<strong>I'm Lokendra <span>!</span></strong></div><div class="underline"></div>
 <p class="intro">I am a passionate and detail-oriented Graphic Designer with a strong eye for visual composition and branding. Whether working on digital media, print, or branding projects, I blend creativity with strategic thinking to deliver high-impact designs, and I am always eager to learn and stay current with the latest design trends and technologies.</p>
-<div class="hero-actions"><a class="site-pill pulse" href="https://gd-graphics.vercel.app/" target="_blank" rel="noreferrer">⌕ https://gd-graphics.vercel.app/</a><div class="socials"><a href="#contact" aria-label="LinkedIn">in</a><a href="#contact" aria-label="Instagram">◎</a><a href="#portfolio" aria-label="Behance">Bē</a></div></div>
+<div class="hero-actions"><a class="site-pill pulse" href="https://gd-graphics.vercel.app/" target="_blank" rel="noreferrer">⌕ https://gd-graphics.vercel.app/</a>
+ 
+  
+<div class="ldw-social-links">
+
+  <a href="https://www.linkedin.com/in/lokendra-dewda/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="ldw-social-item">
+    <i class="fa-brands fa-linkedin-in"></i>
+  </a>
+
+  <a href="https://www.instagram.com/g_d_graphic?lqvp=MTN6cDdhNW9oenVraw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="ldw-social-item">
+    <i class="fa-brands fa-instagram"></i>
+  </a>
+
+  <a href="https://www.behance.net/lokendradewda287" target="_blank" rel="noopener noreferrer" aria-label="Behance" class="ldw-social-item">
+    <i class="fa-brands fa-behance"></i>
+  </a>
+
+  <a href="https://wa.me/919301186213" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="ldw-social-item">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+</div>
+
+  
+  
+  </div>
 </div>
 <div class="photo-back"></div>
 <div class="hero-photo reveal d2"><div class="photo-frame"><img src="my image.png" alt="Lokendra portrait"></div><div class="info-chip birth float">25 JANUARY 2006</div><div class="info-chip country float">INDIA</div><div class="contact-float"><b>Contact</b>⌖ Dewas Madhya Pradesh<br>✉ ldewda287@gmai.com<br>☎ 9301186213</div></div>
