@@ -678,6 +678,333 @@ body.lkx-lightbox-open {
 
 
 
+/* <!-- animation vedio slide  --> */
+
+
+
+
+
+/* ==================================
+   3D CURVED MOTION CAROUSEL
+================================== */
+
+.motion-section {
+  width: 100%;
+  padding: 100px 0 45px;
+  background: #fffdf7;
+  overflow: hidden;
+  position: relative;
+}
+
+.motion-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.motion-heading > span {
+  color: #b58b35;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.motion-heading h2 {
+  color: #174b38;
+  font-size: clamp(38px, 5vw, 62px);
+  margin: 14px 0;
+  font-weight: 750;
+}
+
+.motion-heading h2 em {
+  color: #e9b52d;
+  font-style: normal;
+}
+
+.motion-heading p {
+  color: #777;
+  font-size: 15px;
+}
+
+/* 3D STAGE */
+
+.motion-stage {
+  width: 100%;
+  height: 530px;
+  position: relative;
+  perspective: 1400px;
+  perspective-origin: 50% 48%;
+  overflow: hidden;
+}
+
+.motion-carousel {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+/* CARDS */
+
+.motion-card {
+  position: absolute;
+  width: 245px;
+  height: 435px;
+
+  top: 50%;
+  left: 50%;
+
+  margin-left: -122.5px;
+  margin-top: -217.5px;
+
+  border-radius: 16px;
+  overflow: hidden;
+
+  background: #e8e9e3;
+  border: 3px solid #fff;
+
+  box-shadow:
+    0 15px 40px rgba(23,75,56,0.15);
+
+  transform-style: preserve-3d;
+
+  transition:
+    transform 1s cubic-bezier(.22,.61,.36,1),
+    opacity 1s ease,
+    filter 1s ease,
+    box-shadow 1s ease;
+
+  cursor: pointer;
+  backface-visibility: hidden;
+}
+
+/* CARD IMAGE */
+
+.motion-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* PLAY ICON */
+
+.motion-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%,-50%);
+
+  width: 55px;
+  height: 55px;
+
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.8);
+
+  background: rgba(23,75,56,.88);
+  color: #fff;
+
+  font-size: 19px;
+  cursor: pointer;
+
+  opacity: 0;
+  transition: .3s ease;
+}
+
+.motion-card:hover .motion-play {
+  opacity: 1;
+}
+
+.motion-play:hover {
+  background: #e9b52d;
+  color: #174b38;
+}
+
+/* CENTER CARD */
+
+.motion-card.is-center {
+  box-shadow:
+    0 25px 60px rgba(23,75,56,.22);
+}
+
+/* FOOTER */
+
+.motion-footer {
+  width: 90%;
+  max-width: 1250px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.motion-footer span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #174b38;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.motion-progress {
+  flex: 1;
+  height: 2px;
+  background: #e6e3d9;
+  overflow: hidden;
+}
+
+.motion-progress-bar {
+  width: 14.28%;
+  height: 100%;
+  background: #e9b52d;
+  transition: width .5s ease;
+}
+
+.motion-number {
+  font-variant-numeric: tabular-nums;
+}
+
+/* VIDEO POPUP */
+
+.motion-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+
+  background: rgba(10,20,15,.96);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s ease;
+}
+
+.motion-modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.motion-modal video {
+  max-height: 85vh;
+  max-width: 90vw;
+  aspect-ratio: 9/16;
+  object-fit: contain;
+  background: #000;
+  border-radius: 12px;
+}
+
+.motion-close {
+  position: absolute;
+  top: 25px;
+  right: 30px;
+
+  width: 45px;
+  height: 45px;
+
+  border: 1px solid #fff;
+  border-radius: 50%;
+
+  color: white;
+  background: transparent;
+
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* TABLET */
+
+@media(max-width: 900px) {
+
+  .motion-stage {
+    height: 450px;
+  }
+
+  .motion-card {
+    width: 205px;
+    height: 365px;
+    margin-left: -102.5px;
+    margin-top: -182.5px;
+  }
+
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+  .motion-section {
+    padding: 65px 0 35px;
+  }
+
+  .motion-heading {
+    padding: 0 15px;
+  }
+
+  .motion-heading h2 {
+    font-size: 35px;
+  }
+
+  .motion-heading p {
+    font-size: 13px;
+  }
+
+  .motion-stage {
+    height: 370px;
+    perspective: 1000px;
+  }
+
+  .motion-card {
+    width: 155px;
+    height: 275px;
+
+    margin-left: -77.5px;
+    margin-top: -137.5px;
+
+    border-radius: 12px;
+  }
+
+  .motion-play {
+    opacity: 1;
+    width: 42px;
+    height: 42px;
+    font-size: 15px;
+  }
+
+  .motion-footer {
+    width: 92%;
+    gap: 10px;
+  }
+
+  .motion-footer span {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .motion-close {
+    top: 15px;
+    right: 15px;
+  }
+
+}
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1182,6 +1509,93 @@ body.lkx-lightbox-open {
 
 
 
+<!-- animation vedio slide  -->
+
+
+
+<section class="motion-section" id="animation">
+
+  <div class="motion-heading">
+    <span>MY CREATIVE SHOWCASE</span>
+    <h2>Animation <em>& Motion</em></h2>
+    <p>Creative stories brought to life through motion.</p>
+  </div>
+
+  <div class="motion-stage">
+
+    <div class="motion-carousel">
+
+      <div class="motion-card"
+        data-video="videos/animation-1.mp4">
+        <img src="images/animation-1.jpg" alt="Animation 1">
+        <button class="motion-play">▶</button>
+      </div>
+
+      <div class="motion-card"
+        data-video="videos/animation-2.mp4">
+        <img src="images/animation-2.jpg" alt="Animation 2">
+        <button class="motion-play">▶</button>
+      </div>
+
+      <div class="motion-card"
+        data-video="videos/animation-3.mp4">
+        <img src="images/animation-3.jpg" alt="Animation 3">
+        <button class="motion-play">▶</button>
+      </div>
+
+      <div class="motion-card"
+        data-video="videos/animation-4.mp4">
+        <img src="images/animation-4.jpg" alt="Animation 4">
+        <button class="motion-play">▶</button>
+      </div>
+
+      <div class="motion-card"
+        data-video="videos/animation-5.mp4">
+        <img src="images/animation-5.jpg" alt="Animation 5">
+        <button class="motion-play">▶</button>
+      </div>
+
+      <div class="motion-card"
+        data-video="videos/animation-6.mp4">
+        <img src="images/animation-6.jpg" alt="Animation 6">
+        <button class="motion-play">▶</button>
+      </div>
+
+      <div class="motion-card"
+        data-video="videos/animation-7.mp4">
+        <img src="images/animation-7.jpg" alt="Animation 7">
+        <button class="motion-play">▶</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="motion-footer">
+    <span>EXPLORE MY CREATIVITY</span>
+    <div class="motion-progress">
+      <div class="motion-progress-bar"></div>
+    </div>
+    <span class="motion-number">01 / 07</span>
+  </div>
+
+</section>
+
+
+<!-- VIDEO POPUP -->
+
+<div class="motion-modal" id="motionModal">
+
+  <button class="motion-close" id="motionClose">✕</button>
+
+  <video id="motionPlayer" controls playsinline></video>
+
+</div>
+
+
+
+
+
 
 
 
@@ -1512,5 +1926,261 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 </script>
+
+
+
+<!-- animation video slider  -->
+
+<script>
+  
+document.addEventListener("DOMContentLoaded", () => {
+
+  const cards = [...document.querySelectorAll(".motion-card")];
+
+  const carousel = document.querySelector(".motion-carousel");
+
+  const progressBar = document.querySelector(".motion-progress-bar");
+
+  const counter = document.querySelector(".motion-number");
+
+  const modal = document.getElementById("motionModal");
+
+  const player = document.getElementById("motionPlayer");
+
+  const closeBtn = document.getElementById("motionClose");
+
+  if (!cards.length || !carousel) return;
+
+  let activeIndex = 0;
+  let autoPlay;
+  let isPaused = false;
+
+  // RESPONSIVE CARD DISTANCE
+
+  function getDistance() {
+
+    if (window.innerWidth <= 600) return 112;
+
+    if (window.innerWidth <= 900) return 145;
+
+    return 180;
+
+  }
+
+
+  // 3D CARD POSITION
+
+  function updateCarousel() {
+
+    const total = cards.length;
+
+    const distance = getDistance();
+
+    cards.forEach((card, index) => {
+
+      let offset = index - activeIndex;
+
+      // Circular positioning
+
+      if (offset > total / 2) {
+        offset -= total;
+      }
+
+      if (offset < -total / 2) {
+        offset += total;
+      }
+
+      const absOffset = Math.abs(offset);
+
+      // Horizontal Position
+
+      const x = offset * distance;
+
+      // 3D Depth
+
+      const z = -absOffset * 95;
+
+      // Perspective Angle
+
+      const rotateY = offset * -32;
+
+      // Scale
+
+      const scale = 1 - absOffset * 0.045;
+
+      // Opacity
+
+      const opacity = absOffset > 3 ? 0 : 1;
+
+      card.style.transform = `
+        translate3d(${x}px, 0px, ${z}px)
+        rotateY(${rotateY}deg)
+        scale(${scale})
+      `;
+
+      card.style.opacity = opacity;
+
+      card.style.zIndex = 20 - absOffset;
+
+      card.style.pointerEvents =
+        absOffset > 2 ? "none" : "auto";
+
+      card.classList.toggle(
+        "is-center",
+        offset === 0
+      );
+
+    });
+
+    // COUNTER
+
+    counter.textContent =
+      String(activeIndex + 1).padStart(2,"0") +
+      " / " +
+      String(total).padStart(2,"0");
+
+    // PROGRESS
+
+    progressBar.style.width =
+      ((activeIndex + 1) / total * 100) + "%";
+
+  }
+
+
+  // NEXT SLIDE
+
+  function nextSlide() {
+
+    activeIndex = (activeIndex + 1) % cards.length;
+
+    updateCarousel();
+
+  }
+
+
+  // AUTO SLIDE
+
+  function startAutoPlay() {
+
+    clearInterval(autoPlay);
+
+    if (isPaused) return;
+
+    autoPlay = setInterval(() => {
+
+      if (!modal.classList.contains("active")) {
+        nextSlide();
+      }
+
+    }, 2400);
+
+  }
+
+
+  // PAUSE ON HOVER
+
+  carousel.addEventListener("mouseenter", () => {
+
+    isPaused = true;
+
+    clearInterval(autoPlay);
+
+  });
+
+  carousel.addEventListener("mouseleave", () => {
+
+    isPaused = false;
+
+    startAutoPlay();
+
+  });
+
+
+  // CLICK CARD TO OPEN VIDEO
+
+  cards.forEach(card => {
+
+    card.addEventListener("click", () => {
+
+      const videoSrc = card.dataset.video;
+
+      if (!videoSrc) return;
+
+      clearInterval(autoPlay);
+
+      player.src = videoSrc;
+
+      modal.classList.add("active");
+
+      document.body.style.overflow = "hidden";
+
+      player.load();
+
+      player.play().catch(() => {});
+
+    });
+
+  });
+
+
+  // CLOSE POPUP
+
+  function closePopup() {
+
+    player.pause();
+
+    player.removeAttribute("src");
+
+    player.load();
+
+    modal.classList.remove("active");
+
+    document.body.style.overflow = "";
+
+    startAutoPlay();
+
+  }
+
+  closeBtn.addEventListener("click", closePopup);
+
+  modal.addEventListener("click", e => {
+
+    if (e.target === modal) {
+      closePopup();
+    }
+
+  });
+
+  document.addEventListener("keydown", e => {
+
+    if (e.key === "Escape" &&
+        modal.classList.contains("active")) {
+
+      closePopup();
+
+    }
+
+  });
+
+
+  // RESIZE
+
+  window.addEventListener("resize", updateCarousel);
+
+
+  // INITIALIZE
+
+  updateCarousel();
+
+  startAutoPlay();
+
+});
+
+</script>
+
+
+
+
+
 
 </body></html>
