@@ -742,323 +742,412 @@ body.lkx-lightbox-open {
 
 
 
+/* =========================================
+   ANIMATION & MOTION SECTION
+========================================= */
 
-/* ==================================
-   3D CURVED MOTION CAROUSEL
-================================== */
 
-.motion-section {
-  width: 100%;
-  padding: 100px 0 45px;
-  background: #fffdf7;
-  overflow: hidden;
-  position: relative;
+/* =========================================
+   LOKENDRA - ANIMATION & MOTION SECTION
+========================================= */
+
+.lok-motion-section {
+    width: 100%;
+    padding: 100px 0 45px;
+    background: #fffdf7;
+    overflow: hidden;
+    position: relative;
+    user-select: none;
 }
 
-.motion-heading {
-  text-align: center;
-  margin-bottom: 25px;
+
+/* HEADING */
+
+.lok-motion-heading {
+    text-align: center;
+    margin-bottom: 25px;
 }
 
-.motion-heading > span {
-  color: #b58b35;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 4px;
+.lok-motion-heading > span {
+    color: #b58b35;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
 }
 
-.motion-heading h2 {
-  color: #174b38;
-  font-size: clamp(38px, 5vw, 62px);
-  margin: 14px 0;
-  font-weight: 750;
+.lok-motion-heading h2 {
+    color: #174b38;
+    font-size: clamp(38px, 5vw, 62px);
+    margin: 14px 0;
+    font-weight: 750;
 }
 
-.motion-heading h2 em {
-  color: #e9b52d;
-  font-style: normal;
+.lok-motion-heading h2 em {
+    color: #e9b52d;
+    font-style: normal;
 }
 
-.motion-heading p {
-  color: #777;
-  font-size: 15px;
+.lok-motion-heading p {
+    color: #777;
+    font-size: 15px;
 }
+
 
 /* 3D STAGE */
 
-.motion-stage {
-  width: 100%;
-  height: 530px;
-  position: relative;
-  perspective: 1400px;
-  perspective-origin: 50% 48%;
-  overflow: hidden;
+.lok-motion-stage {
+    width: 100%;
+    height: 530px;
+
+    position: relative;
+
+    perspective: 1400px;
+    perspective-origin: 50% 48%;
+
+    overflow: hidden;
+
+    cursor: grab;
+    touch-action: pan-y;
 }
 
-.motion-carousel {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  transform-style: preserve-3d;
+.lok-motion-stage.is-dragging {
+    cursor: grabbing;
 }
 
-/* CARDS */
 
-.motion-card {
-  position: absolute;
-  width: 245px;
-  height: 435px;
+/* TRACK */
 
-  top: 50%;
-  left: 50%;
+.lok-motion-track {
+    width: 100%;
+    height: 100%;
 
-  margin-left: -122.5px;
-  margin-top: -217.5px;
+    position: relative;
 
-  border-radius: 16px;
-  overflow: hidden;
-
-  background: #e8e9e3;
-  border: 3px solid #fff;
-
-  box-shadow:
-    0 15px 40px rgba(23,75,56,0.15);
-
-  transform-style: preserve-3d;
-
-  transition:
-    transform 1s cubic-bezier(.22,.61,.36,1),
-    opacity 1s ease,
-    filter 1s ease,
-    box-shadow 1s ease;
-
-  cursor: pointer;
-  backface-visibility: hidden;
+    transform-style: preserve-3d;
 }
 
-/* CARD IMAGE */
 
-.motion-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  pointer-events: none;
-  user-select: none;
+/* VIDEO CARDS */
+
+.lok-motion-card {
+    position: absolute;
+
+    width: 245px;
+    height: 435px;
+
+    top: 50%;
+    left: 50%;
+
+    margin-left: -122.5px;
+    margin-top: -217.5px;
+
+    border-radius: 16px;
+    overflow: hidden;
+
+    background: #e8e9e3;
+
+    border: 3px solid #fff;
+
+    box-shadow:
+        0 15px 40px rgba(23,75,56,0.15);
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform .65s cubic-bezier(.22,.61,.36,1),
+        opacity .5s ease,
+        filter .5s ease,
+        box-shadow .5s ease;
+
+    cursor: pointer;
+
+    backface-visibility: hidden;
+
+    -webkit-tap-highlight-color: transparent;
 }
+
+
+/* DIRECT VIDEO */
+
+.lok-motion-card video {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    pointer-events: none;
+
+    background: #e8e9e3;
+}
+
 
 /* PLAY ICON */
 
-.motion-play {
-  position: absolute;
-  top: 50%;
-  left: 50%;
+.lok-motion-play {
+    position: absolute;
 
-  transform: translate(-50%,-50%);
+    top: 50%;
+    left: 50%;
 
-  width: 55px;
-  height: 55px;
+    transform: translate(-50%, -50%);
 
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,.8);
+    width: 55px;
+    height: 55px;
 
-  background: rgba(23,75,56,.88);
-  color: #fff;
+    border-radius: 50%;
 
-  font-size: 19px;
-  cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-  opacity: 0;
-  transition: .3s ease;
+    background: rgba(23,75,56,.88);
+
+    border: 1px solid rgba(255,255,255,.8);
+
+    color: #fff;
+
+    font-size: 19px;
+
+    opacity: 0;
+
+    transition: .3s ease;
+
+    pointer-events: none;
 }
 
-.motion-card:hover .motion-play {
-  opacity: 1;
+.lok-motion-card:hover .lok-motion-play,
+.lok-motion-card.is-center .lok-motion-play {
+    opacity: 1;
 }
 
-.motion-play:hover {
-  background: #e9b52d;
-  color: #174b38;
+.lok-motion-card:hover .lok-motion-play {
+    background: #e9b52d;
+    color: #174b38;
 }
+
 
 /* CENTER CARD */
 
-.motion-card.is-center {
-  box-shadow:
-    0 25px 60px rgba(23,75,56,.22);
+.lok-motion-card.is-center {
+    box-shadow:
+        0 25px 60px rgba(23,75,56,.22);
 }
+
 
 /* FOOTER */
 
-.motion-footer {
-  width: 90%;
-  max-width: 1250px;
-  margin: 0 auto;
+.lok-motion-footer {
+    width: 90%;
+    max-width: 1250px;
 
-  display: flex;
-  align-items: center;
-  gap: 20px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
 }
 
-.motion-footer span {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #174b38;
-  font-weight: 700;
-  white-space: nowrap;
+.lok-motion-footer span {
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: #174b38;
+
+    font-weight: 700;
+
+    white-space: nowrap;
 }
 
-.motion-progress {
-  flex: 1;
-  height: 2px;
-  background: #e6e3d9;
-  overflow: hidden;
+.lok-motion-progress {
+    flex: 1;
+
+    height: 2px;
+
+    background: #e6e3d9;
+
+    overflow: hidden;
 }
 
-.motion-progress-bar {
-  width: 14.28%;
-  height: 100%;
-  background: #e9b52d;
-  transition: width .5s ease;
+.lok-motion-progress-fill {
+    width: 14.28%;
+    height: 100%;
+
+    background: #e9b52d;
+
+    transition: width .4s ease;
 }
 
-.motion-number {
-  font-variant-numeric: tabular-nums;
+
+/* POPUP */
+
+.lok-motion-popup {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999999;
+
+    background: rgba(5,20,13,.96);
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: .3s ease;
 }
 
-/* VIDEO POPUP */
-
-.motion-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 999999;
-
-  background: rgba(10,20,15,.96);
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 20px;
-
-  opacity: 0;
-  visibility: hidden;
-  transition: .3s ease;
+.lok-motion-popup.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 }
 
-.motion-modal.active {
-  opacity: 1;
-  visibility: visible;
+
+/* POPUP VIDEO */
+
+.lok-motion-popup-content {
+    width: min(90vw, 450px);
+
+    height: 85vh;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
 }
 
-.motion-modal video {
-  max-height: 85vh;
-  max-width: 90vw;
-  aspect-ratio: 9/16;
-  object-fit: contain;
-  background: #000;
-  border-radius: 12px;
+.lok-motion-popup-content video {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    background: #000;
+
+    border-radius: 12px;
 }
 
-.motion-close {
-  position: absolute;
-  top: 25px;
-  right: 30px;
 
-  width: 45px;
-  height: 45px;
+/* CLOSE BUTTON */
 
-  border: 1px solid #fff;
-  border-radius: 50%;
+.lok-motion-popup-close {
+    position: absolute;
 
-  color: white;
-  background: transparent;
+    top: 20px;
+    right: 25px;
 
-  font-size: 20px;
-  cursor: pointer;
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid #fff;
+    border-radius: 50%;
+
+    color: #fff;
+    background: transparent;
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+    z-index: 5;
 }
+
 
 /* TABLET */
 
 @media(max-width: 900px) {
 
-  .motion-stage {
-    height: 450px;
-  }
+    .lok-motion-stage {
+        height: 450px;
+    }
 
-  .motion-card {
-    width: 205px;
-    height: 365px;
-    margin-left: -102.5px;
-    margin-top: -182.5px;
-  }
+    .lok-motion-card {
+        width: 205px;
+        height: 365px;
+
+        margin-left: -102.5px;
+        margin-top: -182.5px;
+    }
 
 }
+
 
 /* MOBILE */
 
 @media(max-width: 600px) {
 
-  .motion-section {
-    padding: 65px 0 35px;
-  }
+    .lok-motion-section {
+        padding: 65px 0 35px;
+    }
 
-  .motion-heading {
-    padding: 0 15px;
-  }
+    .lok-motion-heading {
+        padding: 0 15px;
+    }
 
-  .motion-heading h2 {
-    font-size: 35px;
-  }
+    .lok-motion-heading h2 {
+        font-size: 35px;
+    }
 
-  .motion-heading p {
-    font-size: 13px;
-  }
+    .lok-motion-heading p {
+        font-size: 13px;
+    }
 
-  .motion-stage {
-    height: 370px;
-    perspective: 1000px;
-  }
+    .lok-motion-stage {
+        height: 370px;
+        perspective: 1000px;
+    }
 
-  .motion-card {
-    width: 155px;
-    height: 275px;
+    .lok-motion-card {
+        width: 155px;
+        height: 275px;
 
-    margin-left: -77.5px;
-    margin-top: -137.5px;
+        margin-left: -77.5px;
+        margin-top: -137.5px;
 
-    border-radius: 12px;
-  }
+        border-radius: 12px;
+    }
 
-  .motion-play {
-    opacity: 1;
-    width: 42px;
-    height: 42px;
-    font-size: 15px;
-  }
+    .lok-motion-play {
+        opacity: 1;
 
-  .motion-footer {
-    width: 92%;
-    gap: 10px;
-  }
+        width: 42px;
+        height: 42px;
 
-  .motion-footer span {
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
+        font-size: 15px;
+    }
 
-  .motion-close {
-    top: 15px;
-    right: 15px;
-  }
+    .lok-motion-footer {
+        width: 92%;
+        gap: 10px;
+    }
+
+    .lok-motion-footer span {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .lok-motion-popup-content {
+        width: 95vw;
+        height: 80vh;
+    }
+
+    .lok-motion-popup-close {
+        top: 12px;
+        right: 12px;
+    }
 
 }
-
-
-
-
-
-
 
 
 
@@ -1597,84 +1686,216 @@ body.lkx-lightbox-open {
 
 
 
-<section class="motion-section" id="animation">
+<section class="lok-motion-section" id="lokMotionShowcase">
 
-  <div class="motion-heading">
+  <!-- HEADING -->
+  <div class="lok-motion-heading">
+
     <span>MY CREATIVE SHOWCASE</span>
-    <h2>Animation <em>& Motion</em></h2>
+
+    <h2>
+      Animation <em>& Motion</em>
+    </h2>
+
     <p>Creative stories brought to life through motion.</p>
+
   </div>
 
-  <div class="motion-stage">
 
-    <div class="motion-carousel">
+  <!-- SLIDER STAGE -->
+  <div class="lok-motion-stage" id="lokMotionStage">
 
-      <div class="motion-card"
-        data-video="videos/animation-1.mp4">
-        <img src="images/animation-1.jpg" alt="Animation 1">
-        <button class="motion-play">▶</button>
+    <div class="lok-motion-track" id="lokMotionTrack">
+
+      <!-- VIDEO 1 -->
+      <div class="lok-motion-card"
+           data-video="videos/animation-1.mp4">
+
+        <video
+          src="https://res.cloudinary.com/cptzqsgp/video/upload/v1796888622/9.mp4"
+          muted
+          autoplay
+          loop
+          playsinline
+          preload="metadata">
+        </video>
+
+        <div class="lok-motion-play">
+          <span>▶</span>
+        </div>
+
       </div>
 
-      <div class="motion-card"
-        data-video="videos/animation-2.mp4">
-        <img src="images/animation-2.jpg" alt="Animation 2">
-        <button class="motion-play">▶</button>
+
+      <!-- VIDEO 2 -->
+      <div class="lok-motion-card"
+           data-video="videos/animation-2.mp4">
+
+        <video
+          src="https://res.cloudinary.com/cptzqsgp/video/upload/v1796888637/5.mp4"
+          muted
+          autoplay
+          loop
+          playsinline
+          preload="metadata">
+        </video>
+
+        <div class="lok-motion-play">
+          <span>▶</span>
+        </div>
+
       </div>
 
-      <div class="motion-card"
-        data-video="videos/animation-3.mp4">
-        <img src="images/animation-3.jpg" alt="Animation 3">
-        <button class="motion-play">▶</button>
+
+      <!-- VIDEO 3 -->
+      <div class="lok-motion-card"
+           data-video="videos/animation-3.mp4">
+
+        <video
+          src="https://res.cloudinary.com/cptzqsgp/image/upload/v1797671950/5.00_00_16_15.Still008.bmp"
+          muted
+          autoplay
+          loop
+          playsinline
+          preload="metadata">
+        </video>
+
+        <div class="lok-motion-play">
+          <span>▶</span>
+        </div>
+
       </div>
 
-      <div class="motion-card"
-        data-video="videos/animation-4.mp4">
-        <img src="images/animation-4.jpg" alt="Animation 4">
-        <button class="motion-play">▶</button>
+
+      <!-- VIDEO 4 -->
+      <div class="lok-motion-card"
+           data-video="videos/animation-4.mp4">
+
+        <video
+          src="videos/animation-4.mp4"
+          muted
+          autoplay
+          loop
+          playsinline
+          preload="metadata">
+        </video>
+
+        <div class="lok-motion-play">
+          <span>▶</span>
+        </div>
+
       </div>
 
-      <div class="motion-card"
-        data-video="videos/animation-5.mp4">
-        <img src="images/animation-5.jpg" alt="Animation 5">
-        <button class="motion-play">▶</button>
+
+      <!-- VIDEO 5 -->
+      <div class="lok-motion-card"
+           data-video="videos/animation-5.mp4">
+
+        <video
+          src="videos/animation-5.mp4"
+          muted
+          autoplay
+          loop
+          playsinline
+          preload="metadata">
+        </video>
+
+        <div class="lok-motion-play">
+          <span>▶</span>
+        </div>
+
       </div>
 
-      <div class="motion-card"
-        data-video="videos/animation-6.mp4">
-        <img src="images/animation-6.jpg" alt="Animation 6">
-        <button class="motion-play">▶</button>
+
+      <!-- VIDEO 6 -->
+      <div class="lok-motion-card"
+           data-video="videos/animation-6.mp4">
+
+        <video
+          src="videos/animation-6.mp4"
+          muted
+          autoplay
+          loop
+          playsinline
+          preload="metadata">
+        </video>
+
+        <div class="lok-motion-play">
+          <span>▶</span>
+        </div>
+
       </div>
 
-      <div class="motion-card"
-        data-video="videos/animation-7.mp4">
-        <img src="images/animation-7.jpg" alt="Animation 7">
-        <button class="motion-play">▶</button>
+
+      <!-- VIDEO 7 -->
+      <div class="lok-motion-card"
+           data-video="videos/animation-7.mp4">
+
+        <video
+          src="videos/animation-7.mp4"
+          muted
+          autoplay
+          loop
+          playsinline
+          preload="metadata">
+        </video>
+
+        <div class="lok-motion-play">
+          <span>▶</span>
+        </div>
+
       </div>
 
     </div>
 
   </div>
 
-  <div class="motion-footer">
+
+  <!-- FOOTER -->
+  <div class="lok-motion-footer">
+
     <span>EXPLORE MY CREATIVITY</span>
-    <div class="motion-progress">
-      <div class="motion-progress-bar"></div>
+
+    <div class="lok-motion-progress">
+      <div class="lok-motion-progress-fill"
+           id="lokMotionProgress">
+      </div>
     </div>
-    <span class="motion-number">01 / 07</span>
+
+    <span id="lokMotionCounter">01 / 07</span>
+
+  </div>
+
+
+  <!-- NEW VIDEO POPUP -->
+  <div class="lok-motion-popup" id="lokMotionPopup">
+
+    <button
+      class="lok-motion-popup-close"
+      id="lokMotionPopupClose"
+      type="button">
+      &times;
+    </button>
+
+    <div class="lok-motion-popup-content">
+
+      <video
+        id="lokMotionPopupVideo"
+        controls
+        playsinline
+        preload="none">
+      </video>
+
+    </div>
+
   </div>
 
 </section>
 
 
-<!-- VIDEO POPUP -->
 
-<div class="motion-modal" id="motionModal">
 
-  <button class="motion-close" id="motionClose">✕</button>
 
-  <video id="motionPlayer" controls playsinline></video>
-
-</div>
 
 
 
@@ -2014,254 +2235,362 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 <!-- animation video slider  -->
-
 <script>
-  
+
+/* =========================================
+   LOKENDRA - 3D DRAG VIDEO SLIDER
+========================================= */
+
 document.addEventListener("DOMContentLoaded", () => {
 
-  const cards = [...document.querySelectorAll(".motion-card")];
+    const section = document.getElementById("lokMotionShowcase");
 
-  const carousel = document.querySelector(".motion-carousel");
+    if (!section) return;
 
-  const progressBar = document.querySelector(".motion-progress-bar");
+    const stage = section.querySelector("#lokMotionStage");
+    const cards = [...section.querySelectorAll(".lok-motion-card")];
 
-  const counter = document.querySelector(".motion-number");
+    const progress = section.querySelector("#lokMotionProgress");
+    const counter = section.querySelector("#lokMotionCounter");
 
-  const modal = document.getElementById("motionModal");
+    const popup = section.querySelector("#lokMotionPopup");
+    const popupVideo = section.querySelector("#lokMotionPopupVideo");
+    const popupClose = section.querySelector("#lokMotionPopupClose");
 
-  const player = document.getElementById("motionPlayer");
+    if (!cards.length) return;
 
-  const closeBtn = document.getElementById("motionClose");
+    let activeIndex = 0;
 
-  if (!cards.length || !carousel) return;
+    let startX = 0;
+    let currentX = 0;
 
-  let activeIndex = 0;
-  let autoPlay;
-  let isPaused = false;
+    let isDragging = false;
+    let hasMoved = false;
 
-  // RESPONSIVE CARD DISTANCE
+    let suppressClick = false;
 
-  function getDistance() {
 
-    if (window.innerWidth <= 600) return 112;
+    /* RESPONSIVE DISTANCE */
 
-    if (window.innerWidth <= 900) return 145;
+    function getDistance() {
 
-    return 180;
+        if (window.innerWidth <= 600) return 112;
 
-  }
+        if (window.innerWidth <= 900) return 145;
 
-
-  // 3D CARD POSITION
-
-  function updateCarousel() {
-
-    const total = cards.length;
-
-    const distance = getDistance();
-
-    cards.forEach((card, index) => {
-
-      let offset = index - activeIndex;
-
-      // Circular positioning
-
-      if (offset > total / 2) {
-        offset -= total;
-      }
-
-      if (offset < -total / 2) {
-        offset += total;
-      }
-
-      const absOffset = Math.abs(offset);
-
-      // Horizontal Position
-
-      const x = offset * distance;
-
-      // 3D Depth
-
-      const z = -absOffset * 95;
-
-      // Perspective Angle
-
-      const rotateY = offset * -32;
-
-      // Scale
-
-      const scale = 1 - absOffset * 0.045;
-
-      // Opacity
-
-      const opacity = absOffset > 3 ? 0 : 1;
-
-      card.style.transform = `
-        translate3d(${x}px, 0px, ${z}px)
-        rotateY(${rotateY}deg)
-        scale(${scale})
-      `;
-
-      card.style.opacity = opacity;
-
-      card.style.zIndex = 20 - absOffset;
-
-      card.style.pointerEvents =
-        absOffset > 2 ? "none" : "auto";
-
-      card.classList.toggle(
-        "is-center",
-        offset === 0
-      );
-
-    });
-
-    // COUNTER
-
-    counter.textContent =
-      String(activeIndex + 1).padStart(2,"0") +
-      " / " +
-      String(total).padStart(2,"0");
-
-    // PROGRESS
-
-    progressBar.style.width =
-      ((activeIndex + 1) / total * 100) + "%";
-
-  }
-
-
-  // NEXT SLIDE
-
-  function nextSlide() {
-
-    activeIndex = (activeIndex + 1) % cards.length;
-
-    updateCarousel();
-
-  }
-
-
-  // AUTO SLIDE
-
-  function startAutoPlay() {
-
-    clearInterval(autoPlay);
-
-    if (isPaused) return;
-
-    autoPlay = setInterval(() => {
-
-      if (!modal.classList.contains("active")) {
-        nextSlide();
-      }
-
-    }, 2400);
-
-  }
-
-
-  // PAUSE ON HOVER
-
-  carousel.addEventListener("mouseenter", () => {
-
-    isPaused = true;
-
-    clearInterval(autoPlay);
-
-  });
-
-  carousel.addEventListener("mouseleave", () => {
-
-    isPaused = false;
-
-    startAutoPlay();
-
-  });
-
-
-  // CLICK CARD TO OPEN VIDEO
-
-  cards.forEach(card => {
-
-    card.addEventListener("click", () => {
-
-      const videoSrc = card.dataset.video;
-
-      if (!videoSrc) return;
-
-      clearInterval(autoPlay);
-
-      player.src = videoSrc;
-
-      modal.classList.add("active");
-
-      document.body.style.overflow = "hidden";
-
-      player.load();
-
-      player.play().catch(() => {});
-
-    });
-
-  });
-
-
-  // CLOSE POPUP
-
-  function closePopup() {
-
-    player.pause();
-
-    player.removeAttribute("src");
-
-    player.load();
-
-    modal.classList.remove("active");
-
-    document.body.style.overflow = "";
-
-    startAutoPlay();
-
-  }
-
-  closeBtn.addEventListener("click", closePopup);
-
-  modal.addEventListener("click", e => {
-
-    if (e.target === modal) {
-      closePopup();
-    }
-
-  });
-
-  document.addEventListener("keydown", e => {
-
-    if (e.key === "Escape" &&
-        modal.classList.contains("active")) {
-
-      closePopup();
+        return 180;
 
     }
 
-  });
+
+    /* UPDATE SLIDER */
+
+    function updateSlider() {
+
+        const total = cards.length;
+        const distance = getDistance();
+
+        cards.forEach((card, index) => {
+
+            let offset = index - activeIndex;
+
+            if (offset > total / 2) {
+                offset -= total;
+            }
+
+            if (offset < -total / 2) {
+                offset += total;
+            }
+
+            const absOffset = Math.abs(offset);
+
+            const x = offset * distance;
+
+            const z = -absOffset * 95;
+
+            const rotateY = offset * -32;
+
+            const scale = Math.max(
+                0.72,
+                1 - absOffset * 0.045
+            );
+
+            const opacity = absOffset > 3 ? 0 : 1;
+
+            card.style.transform = `
+                translate3d(${x}px, 0px, ${z}px)
+                rotateY(${rotateY}deg)
+                scale(${scale})
+            `;
+
+            card.style.opacity = opacity;
+
+            card.style.zIndex = 20 - absOffset;
+
+            card.style.pointerEvents =
+                absOffset > 2 ? "none" : "auto";
+
+            card.classList.toggle(
+                "is-center",
+                offset === 0
+            );
+
+        });
 
 
-  // RESIZE
+        /* COUNTER */
 
-  window.addEventListener("resize", updateCarousel);
+        counter.textContent =
+            String(activeIndex + 1).padStart(2, "0") +
+            " / " +
+            String(total).padStart(2, "0");
 
 
-  // INITIALIZE
+        /* PROGRESS */
 
-  updateCarousel();
+        progress.style.width =
+            ((activeIndex + 1) / total * 100) + "%";
 
-  startAutoPlay();
+    }
+
+
+    /* DRAG START */
+
+    stage.addEventListener("pointerdown", (e) => {
+
+        if (e.target.closest("button")) return;
+
+        if (popup.classList.contains("active")) return;
+
+        isDragging = true;
+        hasMoved = false;
+
+        startX = e.clientX;
+        currentX = e.clientX;
+
+        stage.classList.add("is-dragging");
+
+        stage.setPointerCapture(e.pointerId);
+
+    });
+
+
+    /* DRAG MOVE */
+
+    stage.addEventListener("pointermove", (e) => {
+
+        if (!isDragging) return;
+
+        currentX = e.clientX;
+
+        if (Math.abs(currentX - startX) > 10) {
+            hasMoved = true;
+        }
+
+    });
+
+
+    /* DRAG END */
+
+    function finishDrag() {
+
+        if (!isDragging) return;
+
+        isDragging = false;
+
+        stage.classList.remove("is-dragging");
+
+        const difference = currentX - startX;
+
+        if (Math.abs(difference) > 45) {
+
+            if (difference < 0) {
+
+                activeIndex =
+                    (activeIndex + 1) % cards.length;
+
+            } else {
+
+                activeIndex =
+                    (activeIndex - 1 + cards.length) % cards.length;
+
+            }
+
+            updateSlider();
+
+        }
+
+        if (hasMoved) {
+
+            suppressClick = true;
+
+            setTimeout(() => {
+                suppressClick = false;
+            }, 250);
+
+        }
+
+    }
+
+
+    stage.addEventListener("pointerup", finishDrag);
+
+    stage.addEventListener("pointercancel", finishDrag);
+
+    stage.addEventListener("lostpointercapture", finishDrag);
+
+
+    /* CLICK VIDEO CARD - OPEN POPUP */
+
+    cards.forEach(card => {
+
+        card.addEventListener("click", async (e) => {
+
+            if (suppressClick || hasMoved) {
+                e.preventDefault();
+                return;
+            }
+
+            const video = card.querySelector("video");
+
+            const videoPath =
+                card.dataset.video ||
+                video?.currentSrc ||
+                video?.getAttribute("src");
+
+            if (!videoPath) {
+                console.error("Video source not found!");
+                return;
+            }
+
+            /* PAUSE ALL PREVIEW VIDEOS */
+
+            cards.forEach(item => {
+                const preview = item.querySelector("video");
+
+                if (preview) preview.pause();
+            });
+
+
+            /* LOAD POPUP VIDEO */
+
+            popupVideo.pause();
+
+            popupVideo.removeAttribute("src");
+
+            popupVideo.src = new URL(
+                videoPath,
+                document.baseURI
+            ).href;
+
+            popup.classList.add("active");
+
+            document.body.style.overflow = "hidden";
+
+            popupVideo.load();
+
+            try {
+
+                await popupVideo.play();
+
+            } catch (error) {
+
+                console.error("Popup video error:", error);
+
+            }
+
+        });
+
+    });
+
+
+    /* CLOSE POPUP */
+
+    function closePopup() {
+
+        popupVideo.pause();
+
+        popupVideo.removeAttribute("src");
+
+        popupVideo.load();
+
+        popup.classList.remove("active");
+
+        document.body.style.overflow = "";
+
+
+        /* RESUME PREVIEW VIDEOS */
+
+        cards.forEach(card => {
+
+            const video = card.querySelector("video");
+
+            if (video) {
+
+                video.play().catch(() => {});
+
+            }
+
+        });
+
+    }
+
+
+    popupClose.addEventListener("click", closePopup);
+
+
+    popup.addEventListener("click", (e) => {
+
+        if (e.target === popup) {
+            closePopup();
+        }
+
+    });
+
+
+    document.addEventListener("keydown", (e) => {
+
+        if (
+            e.key === "Escape" &&
+            popup.classList.contains("active")
+        ) {
+            closePopup();
+        }
+
+    });
+
+
+    /* VIDEO ERROR CHECK */
+
+    cards.forEach(card => {
+
+        const video = card.querySelector("video");
+
+        video.addEventListener("error", () => {
+
+            console.error(
+                "Preview video error:",
+                video.currentSrc,
+                video.error
+            );
+
+        });
+
+    });
+
+
+    /* RESIZE */
+
+    window.addEventListener("resize", updateSlider);
+
+
+    /* INITIALIZE */
+
+    updateSlider();
 
 });
 
 </script>
-
 
 
 
